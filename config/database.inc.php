@@ -1,17 +1,19 @@
 <?php
+/**
+ * Database connections.
+ *
+ * The credentials come from the .env. Which connection the app uses is
+ * DB_CONFIG in the .env (Database.config); without it, 'default'.
+ */
 
-use Nata\Core\Configure;
+use Nata\Database\ConnectionManager;
 
-Configure::write('Database', [
-    'default' => [
-        'driver' => 'Mysql',
-        'host' => env('DB_HOST', 'localhost'),
-        'port' => env('DB_PORT', '3306'),
-        'database' => env('DB_DATABASE', 'app'),
-        'username' => env('DB_USERNAME', 'root'),
-        'password' => env('DB_PASSWORD', ''),
-        'charset' => 'utf8mb4',
-        'collation' => 'utf8mb4_unicode_ci',
-        'timezone' => 'UTC',
-    ]
+ConnectionManager::config('default', [
+    'driver' => 'pdo_mysql',
+    'host' => env('DB_HOST') ?: 'localhost',
+    'port' => (int)(env('DB_PORT') ?: 3306),
+    'dbname' => env('DB_DATABASE') ?: 'app',
+    'user' => env('DB_USERNAME') ?: 'root',
+    'password' => (string)env('DB_PASSWORD'),
+    'charset' => 'utf8mb4',
 ]);
