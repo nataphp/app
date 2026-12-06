@@ -77,7 +77,8 @@ use Nata\Core\Configure;
  */
     Configure::write('Security', [
         'level' => 'medium',
-        'salt' => env('APP_SECURITY_SALT', 'changeme'),
+        // SECURITY_SALT in the .env (no default: core 2.1 refuses to run without a real salt)
+        'salt' => env('SECURITY_SALT'),
     ]);
 
 /**
