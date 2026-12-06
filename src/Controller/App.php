@@ -6,8 +6,14 @@ use Nata\Controller\Controller;
 
 class App extends Controller {
 
-    public function initialize() {
-        parent::initialize();
+/**
+ * Runs before every action (components, layout, view vars). CSRF is checked
+ * by the CsrfProtection middleware (src/Application.php).
+ *
+ * @return void
+ */
+    public function beforeFilter() {
+        parent::beforeFilter();
     }
 
 }
